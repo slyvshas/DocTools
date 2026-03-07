@@ -58,6 +58,7 @@ import FaviconGenerator from './tools/FaviconGenerator';
 import CssGridGenerator from './tools/CssGridGenerator';
 import PostMaker from './tools/PostMaker';
 import PostMakerPro from './tools/PostMakerPro';
+import SlideStudio from './tools/SlideStudio';
 // Image Tools
 import ImageCropper from './tools/ImageCropper';
 import ImageFormatConverter from './tools/ImageFormatConverter';
@@ -153,6 +154,7 @@ function App() {
           <Route path="/css-grid" element={<CssGridGenerator />} />
           <Route path="/post-maker" element={<PostMaker />} />
           <Route path="/post-maker-pro" element={<PostMakerPro />} />
+          <Route path="/slide-studio" element={<SlideStudio />} />
           {/* Image Tools */}
           <Route path="/image-cropper" element={<ImageCropper />} />
           <Route path="/image-format" element={<ImageFormatConverter />} />

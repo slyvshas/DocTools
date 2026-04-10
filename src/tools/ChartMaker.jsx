@@ -116,7 +116,7 @@ const ChartMaker = () => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+      <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
         <div className="pro-panel">
           <div className="pro-panel-header"><span>⚙️ Settings</span></div>
           <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -167,7 +167,7 @@ const ChartMaker = () => {
 
       <div className="pro-panel">
         <div className="pro-panel-header"><span>📊 Preview</span></div>
-        <div style={{ padding: 16, height: 400 }}>
+        <div className="responsive-chart-preview" style={{ padding: 16, height: 400 }}>
           <ChartComponent ref={chartRef} data={chartData} options={chartOptions} />
         </div>
       </div>

@@ -102,7 +102,7 @@ export const TOOL_CATEGORIES = [
       { name: 'Color Palette Generator', path: '/color-palette', icon: '🎨', color: '#d946ef', description: 'Generate color palettes with 9 harmony modes, HSL conversion, and CSS export.' },
       { name: 'Favicon Generator', path: '/favicon-generator', icon: '⭐', color: '#f59e0b', description: 'Create text or emoji favicons with shape, color, and multi-size export (16-512px).' },
       { name: 'CSS Grid Generator', path: '/css-grid', icon: '📊', color: '#10b981', description: 'Build CSS Grid layouts with column/row/gap controls and 5 layout presets.' },
-      { name: 'Post Maker', path: '/post-maker', icon: '🎨', color: '#8b5cf6', description: 'Create beautiful social media posters with gradient text, abstract shapes, and dark aesthetic backgrounds.' },
+      { name: 'Post Maker', path: '/post-maker', icon: '🎨', color: '#8b5cf6', description: 'Create beautiful carousel posts with multiple slides, aesthetic templates, gradient text, and one-click PNG export.' },
       { name: 'Post Maker Pro', path: '/post-maker-pro', icon: '✨', color: '#a855f7', description: 'Snapseed-style poster creator with grain, vignette, 12 filters, brightness/contrast/saturation adjustments, glow effects, and 8 export sizes.' },
     ],
   },
@@ -123,6 +123,7 @@ export const TOOL_CATEGORIES = [
       { name: 'Whiteboard', path: '/whiteboard', icon: '🎨', color: '#3b82f6', description: 'Canvas-based whiteboard with pen, highlighter, eraser, text tools, and PNG export.' },
       { name: 'Kanban Board', path: '/kanban', icon: '📌', color: '#6366f1', description: 'Drag-and-drop task board with columns, labels, priorities, and card management.' },
       { name: 'Invoice Generator', path: '/invoice', icon: '🧾', color: '#10b981', description: 'Create professional invoices with line items, tax, discounts, and print/PDF export.' },
+      { name: 'Resume Builder', path: '/resume-builder', icon: '📄', color: '#2563eb', description: 'Build polished professional CVs with 10+ templates, 16 languages, CV scoring, real-time preview & instant PDF export.' },
     ],
   },
   {

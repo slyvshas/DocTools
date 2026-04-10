@@ -77,13 +77,13 @@ const InvoiceGenerator = () => {
         <div className="pro-stat-chip"><span className="pro-stat-emoji">✨</span><div><span className="pro-stat-val">{fmt(total)}</span><span className="pro-stat-key">Total</span></div></div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+      <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
         <div className="pro-panel">
           <div className="pro-panel-header"><span>🏢 Your Company</span></div>
           <div style={{ padding: 16, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div><label style={labelStyle}>Company Name</label><input style={inputStyle} value={company.name} onChange={e => setCompany({ ...company, name: e.target.value })} /></div>
             <div><label style={labelStyle}>Address</label><input style={inputStyle} value={company.address} onChange={e => setCompany({ ...company, address: e.target.value })} /></div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+            <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
               <div><label style={labelStyle}>Email</label><input style={inputStyle} value={company.email} onChange={e => setCompany({ ...company, email: e.target.value })} /></div>
               <div><label style={labelStyle}>Phone</label><input style={inputStyle} value={company.phone} onChange={e => setCompany({ ...company, phone: e.target.value })} /></div>
             </div>
@@ -102,7 +102,7 @@ const InvoiceGenerator = () => {
 
       <div className="pro-panel" style={{ marginBottom: 16 }}>
         <div className="pro-panel-header"><span>⚙️ Invoice Details</span></div>
-        <div style={{ padding: 16, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12 }}>
+        <div className="responsive-grid-5col" style={{ padding: 16, display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12 }}>
           <div><label style={labelStyle}>Invoice #</label><input style={inputStyle} value={invoiceNo} onChange={e => setInvoiceNo(e.target.value)} /></div>
           <div><label style={labelStyle}>Date</label><input type="date" style={inputStyle} value={invoiceDate} onChange={e => setInvoiceDate(e.target.value)} /></div>
           <div><label style={labelStyle}>Due Date</label><input type="date" style={inputStyle} value={dueDate} onChange={e => setDueDate(e.target.value)} /></div>
@@ -111,7 +111,7 @@ const InvoiceGenerator = () => {
               {Object.entries(currencies).map(([k, v]) => <option key={k} value={k}>{k} ({v})</option>)}
             </select>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             <div><label style={labelStyle}>Tax %</label><input type="number" style={inputStyle} value={taxRate} onChange={e => setTaxRate(Number(e.target.value) || 0)} /></div>
             <div><label style={labelStyle}>Disc %</label><input type="number" style={inputStyle} value={discount} onChange={e => setDiscount(Number(e.target.value) || 0)} /></div>
           </div>
@@ -122,7 +122,7 @@ const InvoiceGenerator = () => {
         <div className="pro-panel-header"><span>📝 Line Items</span>
           <button className="btn btn-primary btn-sm" onClick={addItem}>➕ Add Item</button>
         </div>
-        <div style={{ overflowX: 'auto' }}>
+        <div className="invoice-table-wrap" style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: 'var(--bg-tertiary)' }}>
@@ -150,7 +150,7 @@ const InvoiceGenerator = () => {
         </div>
 
         <div style={{ padding: 16, display: 'flex', justifyContent: 'flex-end' }}>
-          <div style={{ width: 260, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div className="responsive-totals" style={{ width: 260, display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-secondary)' }}><span>Subtotal</span><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>{fmt(subtotal)}</span></div>
             {discount > 0 && <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: '#ef4444' }}><span>Discount ({discount}%)</span><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>-{fmt(discountAmt)}</span></div>}
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', color: 'var(--text-secondary)' }}><span>Tax ({taxRate}%)</span><span style={{ fontFamily: "'JetBrains Mono', monospace" }}>{fmt(tax)}</span></div>

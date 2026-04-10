@@ -128,7 +128,7 @@ const PrivacyPolicyGenerator = () => {
               <div><label style={labelStyle}>Company Name</label><input style={inputStyle} value={config.companyName} onChange={e => set('companyName', e.target.value)} /></div>
               <div><label style={labelStyle}>Website URL</label><input style={inputStyle} value={config.website} onChange={e => set('website', e.target.value)} /></div>
               <div><label style={labelStyle}>Contact Email</label><input style={inputStyle} value={config.email} onChange={e => set('email', e.target.value)} /></div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 <div><label style={labelStyle}>Country</label><input style={inputStyle} value={config.country} onChange={e => set('country', e.target.value)} /></div>
                 <div><label style={labelStyle}>Effective Date</label><input type="date" style={inputStyle} value={config.effectiveDate} onChange={e => set('effectiveDate', e.target.value)} /></div>
               </div>
@@ -145,7 +145,7 @@ const PrivacyPolicyGenerator = () => {
 
           <div className="pro-panel">
             <div className="pro-panel-header"><span>📊 Data Collection</span></div>
-            <div style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div className="responsive-grid-2col" style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {toggle('collectsEmail')}
               {toggle('collectsName')}
               {toggle('collectsPhone')}
@@ -159,7 +159,7 @@ const PrivacyPolicyGenerator = () => {
 
           <div className="pro-panel">
             <div className="pro-panel-header"><span>⚖️ Compliance</span></div>
-            <div style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div className="responsive-grid-2col" style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {toggle('gdprCompliant')}
               {toggle('ccpaCompliant')}
               {toggle('hasDataDeletion')}

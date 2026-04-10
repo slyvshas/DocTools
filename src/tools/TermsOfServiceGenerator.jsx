@@ -122,11 +122,11 @@ const TermsOfServiceGenerator = () => {
               <div><label style={labelStyle}>Company Name</label><input style={inputStyle} value={config.companyName} onChange={e => set('companyName', e.target.value)} /></div>
               <div><label style={labelStyle}>Website URL</label><input style={inputStyle} value={config.website} onChange={e => set('website', e.target.value)} /></div>
               <div><label style={labelStyle}>Contact Email</label><input style={inputStyle} value={config.email} onChange={e => set('email', e.target.value)} /></div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 <div><label style={labelStyle}>Country</label><input style={inputStyle} value={config.country} onChange={e => set('country', e.target.value)} /></div>
                 <div><label style={labelStyle}>State</label><input style={inputStyle} value={config.state} onChange={e => set('state', e.target.value)} /></div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+              <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                 <div><label style={labelStyle}>Effective Date</label><input type="date" style={inputStyle} value={config.effectiveDate} onChange={e => set('effectiveDate', e.target.value)} /></div>
                 <div><label style={labelStyle}>App Type</label>
                   <select style={inputStyle} value={config.appType} onChange={e => set('appType', e.target.value)}>
@@ -143,7 +143,7 @@ const TermsOfServiceGenerator = () => {
 
           <div className="pro-panel">
             <div className="pro-panel-header"><span>💳 Services & Features</span></div>
-            <div style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div className="responsive-grid-2col" style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {toggle('hasPaidServices')}
               {toggle('hasSubscription')}
               {toggle('hasFreeTrial')}
@@ -169,7 +169,7 @@ const TermsOfServiceGenerator = () => {
 
           <div className="pro-panel">
             <div className="pro-panel-header"><span>⚖️ Legal Clauses</span></div>
-            <div style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
+            <div className="responsive-grid-2col" style={{ padding: 12, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
               {toggle('limitLiability')}
               {toggle('hasArbitration')}
               {toggle('hasTermination')}

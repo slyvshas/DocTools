@@ -25,6 +25,12 @@ const Layout = ({ children }) => {
     setSidebarOpen(false);
   }, [location.pathname]);
 
+  // Lock body scroll when sidebar is open on mobile
+  useEffect(() => {
+    document.body.style.overflow = sidebarOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [sidebarOpen]);
+
   return (
     <div className="app-layout">
       {/* Top Nav */}

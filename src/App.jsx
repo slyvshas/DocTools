@@ -74,6 +74,7 @@ import PomodoroTimer from './tools/PomodoroTimer';
 import Whiteboard from './tools/Whiteboard';
 import KanbanBoard from './tools/KanbanBoard';
 import InvoiceGenerator from './tools/InvoiceGenerator';
+import ResumeBuilder from './tools/ResumeBuilder';
 // Math & Data Tools
 import StatisticsCalculator from './tools/StatisticsCalculator';
 import ChartMaker from './tools/ChartMaker';
@@ -170,6 +171,7 @@ function App() {
           <Route path="/whiteboard" element={<Whiteboard />} />
           <Route path="/kanban" element={<KanbanBoard />} />
           <Route path="/invoice" element={<InvoiceGenerator />} />
+          <Route path="/resume-builder" element={<ResumeBuilder />} />
           {/* Math & Data Tools */}
           <Route path="/statistics" element={<StatisticsCalculator />} />
           <Route path="/chart-maker" element={<ChartMaker />} />

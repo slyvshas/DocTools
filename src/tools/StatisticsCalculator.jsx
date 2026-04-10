@@ -95,7 +95,7 @@ const StatisticsCalculator = () => {
             <div className="pro-stat-chip"><span className="pro-stat-emoji">📊</span><div><span className="pro-stat-val">{f(stats.stdDev)}</span><span className="pro-stat-key">Std Dev</span></div></div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+          <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
             <div className="pro-panel">
               <div className="pro-panel-header"><span>📈 Central Tendency</span></div>
               <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -122,7 +122,7 @@ const StatisticsCalculator = () => {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
+          <div className="responsive-grid-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 16 }}>
             <div className="pro-panel">
               <div className="pro-panel-header"><span>📊 Quartiles & Percentiles</span></div>
               <div style={{ padding: 12, display: 'flex', flexDirection: 'column', gap: 4 }}>

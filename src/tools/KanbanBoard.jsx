@@ -71,7 +71,7 @@ const KanbanBoard = () => {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, minmax(220px, 1fr))`, gap: 12, overflowX: 'auto', paddingBottom: 8 }}>
+      <div className="responsive-grid-kanban" style={{ display: 'grid', gridTemplateColumns: `repeat(${columns.length}, minmax(220px, 1fr))`, gap: 12, overflowX: 'auto', paddingBottom: 8 }}>
         {columns.map(col => (
           <div key={col.id}
             onDragOver={e => e.preventDefault()}

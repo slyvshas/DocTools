@@ -1,3 +1,278 @@
+import React, { useState, useRef, useCallback, useEffect } from 'react';
+import html2canvas from 'html2canvas';
+import ToolPage from '../components/ToolPage';
+
+/* ═══════════════════════════════════════════════════════
+   CAROUSEL POST MAKER — Multi-slide social media posts
+   ═══════════════════════════════════════════════════════ */
+
+const GRADIENTS = [
+  { id: 'purple-cyan', name: 'Purple Cyan', colors: ['#a855f7', '#06b6d4'], angle: 135 },
+  { id: 'sunset', name: 'Sunset', colors: ['#f97316', '#ec4899'], angle: 135 },
+  { id: 'ocean', name: 'Ocean', colors: ['#0ea5e9', '#6366f1'], angle: 150 },
+  { id: 'mint', name: 'Mint', colors: ['#34d399', '#0ea5e9'], angle: 135 },
+  { id: 'fire', name: 'Fire', colors: ['#ef4444', '#fbbf24'], angle: 120 },
+  { id: 'rose', name: 'Rose', colors: ['#fb7185', '#c084fc'], angle: 135 },
+  { id: 'emerald', name: 'Emerald', colors: ['#10b981', '#22d3ee'], angle: 135 },
+  { id: 'gold', name: 'Gold', colors: ['#fbbf24', '#f97316'], angle: 135 },
+  { id: 'neon', name: 'Neon', colors: ['#f0abfc', '#818cf8'], angle: 90 },
+  { id: 'arctic', name: 'Arctic', colors: ['#7dd3fc', '#c4b5fd'], angle: 180 },
+  { id: 'berry', name: 'Berry', colors: ['#ec4899', '#8b5cf6'], angle: 150 },
+  { id: 'forest', name: 'Forest', colors: ['#22c55e', '#14b8a6'], angle: 135 },
+];
+
+const BACKGROUNDS = [
+  { id: 'midnight', name: 'Midnight', bg: '#0a0a0f', accent: '#1a1a2e' },
+  { id: 'charcoal', name: 'Charcoal', bg: '#121212', accent: '#1e1e1e' },
+  { id: 'deep-blue', name: 'Deep Blue', bg: '#0c1222', accent: '#162032' },
+  { id: 'deep-purple', name: 'Deep Purple', bg: '#120c1c', accent: '#1c1428' },
+  { id: 'warm-dark', name: 'Warm Dark', bg: '#1a1410', accent: '#2a2018' },
+  { id: 'slate', name: 'Slate', bg: '#0f172a', accent: '#1e293b' },
+];
+
+const FONTS = [
+  { id: 'inter', name: 'Inter', family: "'Inter', sans-serif" },
+  { id: 'poppins', name: 'Poppins', family: "'Poppins', sans-serif" },
+  { id: 'playfair', name: 'Playfair', family: "'Playfair Display', serif" },
+  { id: 'space', name: 'Space Grotesk', family: "'Space Grotesk', sans-serif" },
+  { id: 'outfit', name: 'Outfit', family: "'Outfit', sans-serif" },
+  { id: 'dm-sans', name: 'DM Sans', family: "'DM Sans', sans-serif" },
+];
+
+const SLIDE_LAYOUTS = [
+  { id: 'cover', name: 'Cover', icon: '📰' },
+  { id: 'text', name: 'Text', icon: '📝' },
+  { id: 'list', name: 'List', icon: '📋' },
+  { id: 'bignum', name: 'Big Number', icon: '🔢' },
+  { id: 'quote', name: 'Quote', icon: '💬' },
+  { id: 'cta', name: 'CTA', icon: '🎯' },
+];
+
+const FORMATS = [
+  { id: 'instagram', name: 'Instagram', label: '4:5', width: 1080, height: 1350 },
+  { id: 'square', name: 'Square', label: '1:1', width: 1080, height: 1080 },
+  { id: 'story', name: 'Story', label: '9:16', width: 1080, height: 1920 },
+];
+
+/* ── Carousel Templates ── */
+const TEMPLATES = [
+  {
+    id: 'tips', name: 'Design Tips', icon: '💡', desc: '7 slides',
+    slides: [
+      { layout: 'cover', tag: '5 DESIGN TIPS', headline: 'Design Tips\nFor Beginners', subtitle: 'Swipe to level up your designs' },
+      { layout: 'bignum', number: '01', headline: 'White Space', body: 'Give elements room to breathe. Cluttered designs overwhelm viewers and reduce readability.' },
+      { layout: 'bignum', number: '02', headline: 'Color Palette', body: 'Stick to 2–3 colors max. Consistency builds brand recognition and looks professional.' },
+      { layout: 'bignum', number: '03', headline: 'Typography', body: 'One display font + one body font is all you need. Pair a bold with something clean.' },
+      { layout: 'bignum', number: '04', headline: 'Alignment', body: 'Align everything to a grid. Small details compound into big differences.' },
+      { layout: 'bignum', number: '05', headline: 'Simplicity', body: 'If in doubt, remove it. The best designs communicate with less.' },
+      { layout: 'cta', headline: 'Save This\nFor Later', subtitle: 'Follow for more design tips' },
+    ],
+  },
+  {
+    id: 'howto', name: 'How-To Guide', icon: '📖', desc: '6 slides',
+    slides: [
+      { layout: 'cover', tag: 'STEP-BY-STEP', headline: 'Morning Routine\nThat Works', subtitle: 'Build habits that stick' },
+      { layout: 'bignum', number: '01', headline: 'Wake Up Early', body: 'Set your alarm 30 minutes earlier. Your future self will thank you.' },
+      { layout: 'bignum', number: '02', headline: 'Hydrate First', body: 'Drink a glass of water before reaching for coffee. Your body needs it.' },
+      { layout: 'bignum', number: '03', headline: 'Move Your Body', body: '10 minutes of movement — stretching, walking, or exercise.' },
+      { layout: 'bignum', number: '04', headline: 'Plan Your Day', body: 'Write your top 3 priorities before checking your phone.' },
+      { layout: 'cta', headline: 'Start\nTomorrow', subtitle: 'Share with someone who needs this' },
+    ],
+  },
+  {
+    id: 'facts', name: 'Facts & Stats', icon: '📊', desc: '6 slides',
+    slides: [
+      { layout: 'cover', tag: 'DID YOU KNOW?', headline: 'Productivity\nFacts', subtitle: 'Backed by research' },
+      { layout: 'bignum', number: '73%', headline: 'Task Switching Cost', body: 'of workers report that multitasking reduces their output quality.' },
+      { layout: 'bignum', number: '25m', headline: 'Recovery Time', body: 'It takes 25 minutes to refocus after a single interruption at work.' },
+      { layout: 'bignum', number: '2hrs', headline: 'Peak Focus', body: 'The average person only has about 2 hours of peak cognitive focus per day.' },
+      { layout: 'quote', body: 'Productivity is never an accident. It is always the result of a commitment to excellence.', author: '— Paul J. Meyer' },
+      { layout: 'cta', headline: 'Boost Your\nProductivity', subtitle: 'Save this for your next work session' },
+    ],
+  },
+  {
+    id: 'checklist', name: 'Checklist', icon: '✅', desc: '5 slides',
+    slides: [
+      { layout: 'cover', tag: 'CHECKLIST', headline: 'Content Creator\nStarter Kit', subtitle: 'Everything you need to begin' },
+      { layout: 'list', headline: 'Essential Tools', items: ['Quality camera or smartphone', 'Editing software', 'Scheduling app', 'Analytics dashboard', 'Design tool like Canva'] },
+      { layout: 'list', headline: 'Daily Habits', items: ['Post consistently', 'Engage with your community', 'Study your analytics', 'Learn one new skill', 'Stay authentic always'] },
+      { layout: 'list', headline: 'Common Mistakes', items: ['Comparing to others', 'Buying followers', 'Ignoring analytics', 'Being inconsistent', 'Chasing every trend'] },
+      { layout: 'cta', headline: 'Ready to\nCreate?', subtitle: 'Tag someone who needs this list' },
+    ],
+  },
+  {
+    id: 'quotes', name: 'Quote Series', icon: '💬', desc: '5 slides',
+    slides: [
+      { layout: 'cover', tag: 'DAILY WISDOM', headline: 'Quotes That Hit\nDifferent', subtitle: 'Words worth reading twice' },
+      { layout: 'quote', body: 'The only way to do great work is to love what you do.', author: '— Steve Jobs' },
+      { layout: 'quote', body: 'Success is not final, failure is not fatal: it is the courage to continue that counts.', author: '— Winston Churchill' },
+      { layout: 'quote', body: 'In the middle of difficulty lies opportunity.', author: '— Albert Einstein' },
+      { layout: 'cta', headline: 'Which One\nHit Different?', subtitle: 'Comment your favorite below' },
+    ],
+  },
+];
+
+const makeSlide = (overrides = {}) => ({
+  id: Date.now() + Math.random(),
+  layout: 'text',
+  tag: '',
+  headline: 'New Slide',
+  subtitle: '',
+  body: 'Add your content here.',
+  number: '',
+  items: ['Item one', 'Item two', 'Item three'],
+  author: '',
+  ...overrides,
+});
+
+const defaultSlides = [
+  makeSlide({ id: 1, layout: 'cover', tag: '5 TIPS', headline: 'Design Tips\nFor Beginners', subtitle: 'Swipe to learn more' }),
+  makeSlide({ id: 2, layout: 'bignum', number: '01', headline: 'White Space', body: 'Give your content room to breathe. Cramped designs feel overwhelming.' }),
+  makeSlide({ id: 3, layout: 'bignum', number: '02', headline: 'Color Palette', body: 'Stick to 2–3 colors. Consistency builds brand recognition.' }),
+  makeSlide({ id: 4, layout: 'bignum', number: '03', headline: 'Typography', body: 'Choose one heading font and one body font. Less is more.' }),
+  makeSlide({ id: 5, layout: 'list', headline: 'Quick Wins', items: ['Align everything to a grid', 'Use sufficient contrast', 'Keep layouts consistent', 'Remove unnecessary elements'] }),
+  makeSlide({ id: 6, layout: 'cta', headline: 'Follow For\nMore Tips', subtitle: 'Like & share if this helped' }),
+];
+
+/* ═══════════════════════════════════════════════════════
+   SLIDE PREVIEW
+   ═══════════════════════════════════════════════════════ */
+const SlidePreview = React.forwardRef(({ slide, theme, brand, slideIndex, totalSlides }, ref) => {
+  const grad = GRADIENTS.find(g => g.id === theme.gradient) || GRADIENTS[0];
+  const bg = BACKGROUNDS.find(b => b.id === theme.background) || BACKGROUNDS[0];
+  const font = FONTS.find(f => f.id === theme.font) || FONTS[0];
+  const gradientCSS = `linear-gradient(${grad.angle}deg, ${grad.colors[0]}, ${grad.colors[1]})`;
+  const seed = (theme.seed || 42) + slideIndex * 137;
+
+  const rand = (min, max, offset = 0) => {
+    const x = Math.sin(seed + offset) * 10000;
+    return min + (x - Math.floor(x)) * (max - min);
+  };
+
+  const gradText = {
+    background: gradientCSS,
+    WebkitBackgroundClip: 'text',
+    WebkitTextFillColor: 'transparent',
+    backgroundClip: 'text',
+  };
+
+  const renderLayout = () => {
+    switch (slide.layout) {
+      case 'cover':
+        return (
+          <div className="cm-layout cm-layout-cover">
+            {slide.tag && <div className="cm-tag">{slide.tag}</div>}
+            <h1 className="cm-headline cm-headline-lg" style={gradText}>
+              {(slide.headline || '').split('\n').map((l, i) => <span key={i}>{l}</span>)}
+            </h1>
+            {slide.subtitle && <p className="cm-subtitle">{slide.subtitle}</p>}
+            {brand.showSwipe && slideIndex === 0 && (
+              <div className="cm-swipe">Swipe <span className="cm-swipe-arrow">→</span></div>
+            )}
+          </div>
+        );
+
+      case 'text':
+        return (
+          <div className="cm-layout cm-layout-text">
+            {slide.number && <div className="cm-num-badge">{slide.number}</div>}
+            <div className="cm-accent" style={{ background: gradientCSS }} />
+            <h2 className="cm-headline" style={gradText}>
+              {(slide.headline || '').split('\n').map((l, i) => <span key={i}>{l}</span>)}
+            </h2>
+            {slide.body && <p className="cm-body">{slide.body}</p>}
+          </div>
+        );
+
+      case 'bignum':
+        return (
+          <div className="cm-layout cm-layout-bignum">
+            <div className="cm-bignum" style={gradText}>{slide.number || '01'}</div>
+            <div className="cm-accent cm-accent-center" style={{ background: gradientCSS }} />
+            <h2 className="cm-headline cm-headline-center">{slide.headline}</h2>
+            {slide.body && <p className="cm-body cm-body-center">{slide.body}</p>}
+          </div>
+        );
+
+      case 'list':
+        return (
+          <div className="cm-layout cm-layout-list">
+            <h2 className="cm-headline" style={gradText}>
+              {(slide.headline || '').split('\n').map((l, i) => <span key={i}>{l}</span>)}
+            </h2>
+            <div className="cm-accent" style={{ background: gradientCSS }} />
+            <ul className="cm-list">
+              {(slide.items || []).map((item, i) => (
+                <li key={i}>
+                  <span className="cm-bullet" style={{ background: gradientCSS }} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+
+      case 'quote':
+        return (
+          <div className="cm-layout cm-layout-quote">
+            <div className="cm-quote-mark" style={gradText}>❝</div>
+            <blockquote className="cm-quote-body">{slide.body}</blockquote>
+            {slide.author && <div className="cm-quote-author">{slide.author}</div>}
+          </div>
+        );
+
+      case 'cta':
+        return (
+          <div className="cm-layout cm-layout-cta">
+            <h1 className="cm-headline cm-headline-lg cm-headline-center" style={gradText}>
+              {(slide.headline || '').split('\n').map((l, i) => <span key={i}>{l}</span>)}
+            </h1>
+            {slide.subtitle && <p className="cm-cta-sub">{slide.subtitle}</p>}
+            {brand.handle && <div className="cm-cta-handle" style={gradText}>{brand.handle}</div>}
+          </div>
+        );
+
+      default: return null;
+    }
+  };
+
+  return (
+    <div ref={ref} className="cm-slide" style={{ fontFamily: font.family, background: bg.bg }}>
+      {/* Glow */}
+      <div className="cm-glow" style={{
+        background: `
+          radial-gradient(ellipse 60% 40% at ${65 + rand(-15, 15, 1)}% ${25 + rand(-10, 10, 2)}%, ${grad.colors[0]}22, transparent),
+          radial-gradient(ellipse 50% 35% at ${30 + rand(-15, 15, 3)}% ${75 + rand(-10, 10, 4)}%, ${grad.colors[1]}1a, transparent)
+        `,
+      }} />
+      {/* Dots */}
+      <svg className="cm-dots-svg" viewBox="0 0 100 125" preserveAspectRatio="none">
+        {Array.from({ length: 14 }, (_, i) => (
+          <circle key={i} cx={rand(5, 95, i * 2.1)} cy={rand(5, 120, i * 3.7)}
+            r={rand(0.35, 0.85, i * 1.3)} fill={grad.colors[i % 2]} opacity={rand(0.15, 0.4, i * 0.9)} />
+        ))}
+      </svg>
+      {/* Content */}
+      <div className="cm-content">{renderLayout()}</div>
+      {/* Footer */}
+      <div className="cm-footer">
+        <div className="cm-footer-l">
+          {brand.showDots && (
+            <div className="cm-dots">
+              {Array.from({ length: totalSlides }, (_, i) => (
+                <span key={i} className={`cm-dot${i === slideIndex ? ' active' : ''}`}
+                  style={i === slideIndex ? { background: grad.colors[0] } : {}} />
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="cm-footer-r">
+          {brand.handle && slide.layout !== 'cta' && <span className="cm-handle">{brand.handle}</span>}
+          {brand.showNumbers && <span className="cm-pagenum">{slideIndex + 1}/{totalSlides}</span>}
+        </div>
+      </div>
+      {/* Vignette */}
+      <div className="cm-vignette" />
 import { useState, useRef, useCallback, useEffect, forwardRef } from 'react';
 import html2canvas from 'html2canvas';
 import ToolPage from '../components/ToolPage';
@@ -299,6 +574,13 @@ const Slider = ({ label, value, min, max, onChange, step = 1 }) => (
    MAIN COMPONENT
    --------------------------------------- */
 const PostMaker = () => {
+  const [slides, setSlides] = useState(defaultSlides);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [theme, setTheme] = useState({ gradient: 'purple-cyan', background: 'midnight', font: 'inter', seed: 42 });
+  const [brand, setBrand] = useState({ handle: '@yourhandle', showNumbers: true, showDots: true, showSwipe: true });
+  const [format, setFormat] = useState('instagram');
+  const [activeTab, setActiveTab] = useState('slides');
+  const [exporting, setExporting] = useState(false);
   const posterRef = useRef(null);
   const fileRef = useRef(null);
   const [activeTab, setActiveTab] = useState('template');
@@ -331,6 +613,122 @@ const PostMaker = () => {
 
   const randomize = () => updateMulti({ gradient: GRADIENTS[Math.floor(Math.random()*GRADIENTS.length)].id, bgStyle: BG_STYLES[Math.floor(Math.random()*BG_STYLES.length)].id, baseColor: BG_COLORS[Math.floor(Math.random()*BG_COLORS.length)].id, shape: SHAPES[Math.floor(Math.random()*SHAPES.length)].id, textEffect: TEXT_EFFECTS[Math.floor(Math.random()*TEXT_EFFECTS.length)].id, seed: Math.floor(Math.random()*10000), intensity: 120+Math.floor(Math.random()*100), grain: Math.floor(Math.random()*25), vignette: 10+Math.floor(Math.random()*35) });
 
+  /* Load Google Fonts */
+  useEffect(() => {
+    if (document.getElementById('cm-gfonts')) return;
+    const link = document.createElement('link');
+    link.id = 'cm-gfonts';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Outfit:wght@400;600;700;800&family=DM+Sans:wght@400;600;700&display=swap';
+    document.head.appendChild(link);
+  }, []);
+
+  const current = slides[currentSlide] || slides[0];
+  const fmt = FORMATS.find(f => f.id === format) || FORMATS[0];
+  const previewW = 320;
+  const previewH = Math.round(previewW * (fmt.height / fmt.width));
+
+  const updateSlide = (field, value) => {
+    setSlides(s => s.map((sl, i) => i === currentSlide ? { ...sl, [field]: value } : sl));
+  };
+
+  const addSlide = () => {
+    const ns = makeSlide({ number: String(slides.length + 1).padStart(2, '0') });
+    setSlides([...slides, ns]);
+    setCurrentSlide(slides.length);
+    setActiveTab('content');
+  };
+
+  const removeSlide = (idx) => {
+    if (slides.length <= 1) return;
+    const next = slides.filter((_, i) => i !== idx);
+    setSlides(next);
+    if (currentSlide >= next.length) setCurrentSlide(next.length - 1);
+  };
+
+  const moveSlide = (from, to) => {
+    if (to < 0 || to >= slides.length) return;
+    const arr = [...slides];
+    const [moved] = arr.splice(from, 1);
+    arr.splice(to, 0, moved);
+    setSlides(arr);
+    setCurrentSlide(to);
+  };
+
+  const applyTemplate = (tpl) => {
+    setSlides(tpl.slides.map((s, i) => makeSlide({ ...s, id: Date.now() + i })));
+    setCurrentSlide(0);
+  };
+
+  const duplicateSlide = (idx) => {
+    const clone = { ...slides[idx], id: Date.now() + Math.random() };
+    const arr = [...slides];
+    arr.splice(idx + 1, 0, clone);
+    setSlides(arr);
+    setCurrentSlide(idx + 1);
+  };
+
+  const prev = () => setCurrentSlide(Math.max(0, currentSlide - 1));
+  const next = () => setCurrentSlide(Math.min(slides.length - 1, currentSlide + 1));
+
+  /* ── Export ── */
+  const exportCurrent = useCallback(async () => {
+    if (!posterRef.current || exporting) return;
+    setExporting(true);
+    try {
+      const canvas = await html2canvas(posterRef.current, {
+        scale: fmt.width / posterRef.current.offsetWidth,
+        useCORS: true, backgroundColor: null, logging: false,
+      });
+      const a = document.createElement('a');
+      a.download = `carousel-${currentSlide + 1}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    } catch (e) { console.error('Export failed:', e); }
+    finally { setExporting(false); }
+  }, [currentSlide, fmt, exporting]);
+
+  const exportAll = useCallback(async () => {
+    if (!posterRef.current || exporting) return;
+    setExporting(true);
+    const orig = currentSlide;
+    try {
+      for (let i = 0; i < slides.length; i++) {
+        setCurrentSlide(i);
+        await new Promise(r => setTimeout(r, 250));
+        const canvas = await html2canvas(posterRef.current, {
+          scale: fmt.width / posterRef.current.offsetWidth,
+          useCORS: true, backgroundColor: null, logging: false,
+        });
+        const a = document.createElement('a');
+        a.download = `carousel-slide-${i + 1}.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        await new Promise(r => setTimeout(r, 150));
+      }
+    } catch (e) { console.error('Export all failed:', e); }
+    finally { setCurrentSlide(orig); setExporting(false); }
+  }, [slides, fmt, currentSlide, exporting]);
+
+  const grad = GRADIENTS.find(g => g.id === theme.gradient) || GRADIENTS[0];
+
+  return (
+    <ToolPage
+      title="Post Maker"
+      description="Create stunning carousel posts with multiple slides, aesthetic templates, and one-click export."
+      icon="🎨"
+      color="#8b5cf6"
+    >
+      <div className="pm-workspace">
+        {/* ══ LEFT: Preview ══ */}
+        <div className="pm-preview-panel">
+          <div className="pm-preview-header">
+            <span>📱 Live Preview</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <button className="cm-nav-btn" onClick={prev} disabled={currentSlide === 0}>‹</button>
+              <span className="pm-preview-size">{currentSlide + 1} / {slides.length}</span>
+              <button className="cm-nav-btn" onClick={next} disabled={currentSlide === slides.length - 1}>›</button>
+=======
   const handleImageUpload = (e) => { const f=e.target.files?.[0]; if(f){const r=new FileReader(); r.onload=(ev)=>update('bgImage',ev.target?.result); r.readAsDataURL(f);} };
 
   const exportPNG = useCallback(async () => {
@@ -371,6 +769,7 @@ const PostMaker = () => {
               <span className="pm-preview-size">{currentP.icon} {currentP.w}×{currentP.h}</span>
             </div>
           </div>
+
           <div className="pm-preview-container">
             <PosterPreview ref={posterRef} config={config} platform={platform} />
           </div>
